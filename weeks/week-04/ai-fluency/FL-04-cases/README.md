@@ -12,7 +12,7 @@ Repository: https://github.com/aayushmotwani-dev/flyrank-be-01-crud-api
 **Problem.** Slow work should not make the client wait, but accepting it is not enough: the client needs status, retries, and a clear failure signal.
 **What I did and decided.** In BE-06 I made POST /jobs return 202, stored the job in SQLite, processed it in a worker, exposed status, deduplicated idempotency keys, retried a simulated upstream failure up to three times, and recorded a terminal alert. I wrote three tests around those paths because they are the parts a reviewer is most likely to question.
 **What came of it.** npm test passes locally and the README explains the request-to-worker-to-status flow.
-Repository: https://github.com/aayushmotwani-dev/flyrank-be-06-background-job
+Repository: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-06/backend/BE-06-background-job
 ## Case 3 — A decision flow that can be edited and checked
 **Problem.** A decision flow is easy to draw and easy to make ambiguous. The useful version needs explicit YES/NO branches, persistence, and loop protection.
 **What I did and decided.** In BE-09 I built an editable React Flow graph with normalized branch labels, local save/load, JSON export, and an Inngest-backed workflow endpoint. I added tests for branch traversal, YES/NO normalization, and loop protection.

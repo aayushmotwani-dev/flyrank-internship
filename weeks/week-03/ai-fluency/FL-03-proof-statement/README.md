@@ -2,7 +2,7 @@
 
 ## Proof statement
 
-I can implement reliable asynchronous job handling from a clear backend brief. For a technical lead or engineering manager at a small product team hiring a junior backend engineer, the proof is the public [BE-06 background-job repository](https://github.com/aayushmotwani-dev/flyrank-be-06-background-job): they can run its README test command and verify that a request returns `202`, work completes in the background, duplicate idempotency keys do not create duplicate jobs, and terminal failures retry and create an alert.
+I can implement reliable asynchronous job handling from a clear backend brief. For a technical lead or engineering manager at a small product team hiring a junior backend engineer, the proof is the public [BE-06 background-job repository](https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-06/backend/BE-06-background-job): they can run its README test command and verify that a request returns `202`, work completes in the background, duplicate idempotency keys do not create duplicate jobs, and terminal failures retry and create an alert.
 
 ## Why this needs to exist
 
@@ -12,8 +12,8 @@ A CV or LinkedIn profile can list Node.js, SQLite, or background jobs, but it ca
 
 I used Claude as a thinking partner in a project chat rather than asking it to invent a claim. The interview pushed back on my first broad version and asked me to choose one skill, name the exact evidence, confirm the repository was public, and choose one visitor action.
 
-- [Claude interview chat](https://claude.ai/chat/52514372-20c2-4642-b5d2-0c73364e5631)
-- [BE-06 repository](https://github.com/aayushmotwani-dev/flyrank-be-06-background-job)
+- Claude interview chat (private Claude workspace, not publicly viewable)
+- [BE-06 repository](https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-06/backend/BE-06-background-job)
 
 The final choices are:
 

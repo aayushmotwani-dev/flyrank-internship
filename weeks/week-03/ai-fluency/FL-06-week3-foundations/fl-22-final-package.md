@@ -9,20 +9,20 @@
 - BE-03 Auth API: https://github.com/aayushmotwani-dev/flyrank-be-03-auth-api
 - BE-04 Containerized API: https://github.com/aayushmotwani-dev/flyrank-be-04-containerized-api
 - BE-05 Polite scraper: https://github.com/aayushmotwani-dev/flyrank-be-05-polite-scraper
-- BE-06 Background job: https://github.com/aayushmotwani-dev/flyrank-be-06-background-job
+- BE-06 Background job: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-06/backend/BE-06-background-job
 - BE-07 AI API: https://github.com/aayushmotwani-dev/flyrank-be-07-ai-api
 - BE-08 PDF reports: https://github.com/aayushmotwani-dev/flyrank-be-08-pdf-reports
 - BE-09 decision flow: https://github.com/aayushmotwani-dev/flyrank-be-09-decision-flow
-- Capstone: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations/blob/main/capstone-10x-README.md
+- Capstone: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/capstone-10x-README.md
 
 ### AI Fluency evidence
 
-- Public foundations repo: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations
-- Live portfolio shell: https://aayushmotwani-dev.github.io/flyrank-fl-07-blank-live/
-- FL-03 proof statement: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations/blob/main/fl-03-proof-statement.md
-- FL-06 personal agent spec: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations/blob/main/fl-13-personal-agent-spec.md
-- FL-07 build log: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations/blob/main/fl-14-agent-build-log.md
-- FL-09 documentation evidence: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations/blob/main/fl-21-documentation-and-demo.md
+- Public foundations repo: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-03/ai-fluency/FL-06-week3-foundations
+- Live portfolio shell: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
+- FL-03 proof statement: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-03-proof-statement/README.md
+- FL-06 personal agent spec: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/fl-13-personal-agent-spec.md
+- FL-07 build log: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/fl-14-agent-build-log.md
+- FL-09 documentation evidence: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/fl-21-documentation-and-demo.md
 
 ## Retrospective
 

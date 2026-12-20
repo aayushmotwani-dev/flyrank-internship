@@ -2,9 +2,9 @@
 
 ## Portfolio submitted for review
 
-- Live portfolio: https://aayushmotwani-dev.github.io/flyrank-fl-07-blank-live/
-- Proof statement: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations/blob/main/fl-03-proof-statement.md
-- Main evidence: https://github.com/aayushmotwani-dev/flyrank-be-06-background-job
+- Live portfolio: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
+- Proof statement: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-03-proof-statement/README.md
+- Main evidence: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-06/backend/BE-06-background-job
 
 ## Review questions
 

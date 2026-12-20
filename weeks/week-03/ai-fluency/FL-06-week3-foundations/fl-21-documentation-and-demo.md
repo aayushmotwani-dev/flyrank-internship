@@ -6,7 +6,7 @@ The personal agent turns a backend assignment brief into a small, checkable impl
 
 ## Reproduce it
 
-1. Open the public capstone README: https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations/blob/main/capstone-10x-README.md
+1. Open the public capstone README: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/capstone-10x-README.md
 2. Copy the five prefixed capstone files into a new folder using the filenames shown in the README.
 3. Run `npm test` with Node 24. The test registers a user, authenticates, creates a project, requests a report, polls the background job, and checks the PDF response.
 4. Read the personal-agent spec and build log for the prompt, tools, guardrails, and evaluation cases.
@@ -26,6 +26,6 @@ The API returns `202 Accepted` for report creation, a worker changes the job to 
 
 ## Demo status
 
-The public portfolio has a live, safe, client-side capstone-flow demo: https://aayushmotwani-dev.github.io/flyrank-fl-07-blank-live/
+The public portfolio has a live, safe, client-side capstone-flow demo: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
 
 I have not attached a 3–5 minute narrated screen recording because a real recording was not made in this pass. I am submitting the README and live demo honestly; the video remains a revise item rather than using a fake or unrecorded link.

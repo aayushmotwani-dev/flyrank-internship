@@ -34,9 +34,9 @@ The Projects page is deliberately not separate in this first version. The pressu
 
 ## Claude Project evidence
 
-- Project: [Aayush - Backend Portfolio](https://claude.ai/project/01a10d08-0c59-76a0-a67d-9eab64c68c89)
+- Project: Aayush - Backend Portfolio (private Claude workspace, not publicly viewable)
 - Custom instructions include the proof statement, the one visitor action, the tutor role, and rules against inventing projects or results.
-- Pressure-test conversation: [Portfolio sitemap review](https://claude.ai/chat/f8c57b30-d32f-404e-876a-d0eb19e55851)
+- Pressure-test conversation: Portfolio sitemap review (private Claude workspace, not publicly viewable)
 
 ## Pressure-test prompt and saved output
 

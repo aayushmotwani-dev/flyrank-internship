@@ -88,7 +88,7 @@ Output excerpt: For BE-06 the model produced separate rows for background execut
 
 ## Cross-model comparison
 
-Claude chat: https://claude.ai/chat/29af553c-1ea1-46ff-8a81-317c8027be3e
+Claude chat: private conversation, not publicly viewable
 
 Claude first refused to guess when only the prompt context was present. After I supplied the BE-06 brief, it extracted ten explicit rows and called out worker-crash and alert-failure questions. Its strongest point was keeping unknowns visible; the result was cautious and edge-case focused.
 

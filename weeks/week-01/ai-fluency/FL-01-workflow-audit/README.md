@@ -30,7 +30,7 @@ I used four levels: **just me**, **delegate to AI with review**, **collaborate w
 
 - **Claude:** configured a project named **Aayush - FlyRank AI Fluency Workflow**.
 - **Claude Project instructions:** identify me as a backend engineering intern and university student; use a clear practical tone; explain decisions simply; prefer small maintainable solutions and explicit tests; never invent evidence; label assumptions and unknowns; help me finish FlyRank Backend AI Engineering and AI Fluency work.
-- **Project link:** [Aayush - FlyRank AI Fluency Workflow](https://claude.ai/project/01a10d04-64a1-7444-a198-a2a6ae0b4642) (requires my Claude session).
+- **Project link:** Aayush - FlyRank AI Fluency Workflow (private Claude workspace, not publicly viewable).
 - **ChatGPT:** used as an additional tool for planning, implementation review, and test-oriented explanations.
 - **Anthropic Academy:** the official [AI Fluency: Framework & Foundations course page](https://anthropic.skilljar.com/ai-fluency-framework-foundations) was checked. The current page shows **Sign In / Enroll in Course**, so I am not marking the first module complete without a verified enrolled account. This is the one setup item still requiring account access.
 

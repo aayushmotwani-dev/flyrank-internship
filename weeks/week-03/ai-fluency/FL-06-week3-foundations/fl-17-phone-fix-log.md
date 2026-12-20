@@ -2,7 +2,7 @@
 
 ## Page checked
 
-- Live URL: https://aayushmotwani-dev.github.io/flyrank-fl-07-blank-live/
+- Live URL: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
 - Date checked: 2026-10-05
 - Page: Aayush Motwani — Backend engineering
 

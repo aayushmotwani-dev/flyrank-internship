@@ -2,8 +2,8 @@
 
 ## Target
 
-- Live site: https://aayushmotwani-dev.github.io/flyrank-fl-07-blank-live/
-- Source: https://github.com/aayushmotwani-dev/flyrank-fl-07-blank-live
+- Live site: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
+- Source: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
 
 ## Where I tried to break it
 

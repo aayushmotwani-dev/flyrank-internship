@@ -12,7 +12,7 @@ I chose a static HTML/CSS site on GitHub Pages because my current goal is to sho
 - **Display:** readable long-form case studies plus links to repositories and a few real screenshots. No gallery-heavy presentation is required yet.
 - **Dynamic now:** no. The first site does not need accounts, a database, a contact form, or server-side rendering.
 
-The Week 3 content map and identity kit are in [the foundations repository](https://github.com/aayushmotwani-dev/flyrank-fl-06-week3-foundations). The first hosted shell is in [FL-07](https://github.com/aayushmotwani-dev/flyrank-fl-07-blank-live).
+The Week 3 content map and identity kit are in [the foundations repository](https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-03/ai-fluency/FL-06-week3-foundations). The first hosted shell is in [FL-07](https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live).
 
 ## Three genuine options
 
