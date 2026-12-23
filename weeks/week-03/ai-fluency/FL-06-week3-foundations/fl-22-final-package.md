@@ -18,7 +18,7 @@
 ### AI Fluency evidence
 
 - Public foundations repo: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-03/ai-fluency/FL-06-week3-foundations
-- Live portfolio shell: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
+- Portfolio shell (source): https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
 - FL-03 proof statement: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-03-proof-statement/README.md
 - FL-06 personal agent spec: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/fl-13-personal-agent-spec.md
 - FL-07 build log: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/fl-14-agent-build-log.md

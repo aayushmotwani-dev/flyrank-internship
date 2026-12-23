@@ -2,7 +2,7 @@
 
 ## Current public address
 
-- Live free fallback: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
+- Page source: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
 - Repository: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
 
 The site is live over HTTPS on the clean GitHub Pages subdomain. A paid custom domain is not being claimed because no domain has been purchased.

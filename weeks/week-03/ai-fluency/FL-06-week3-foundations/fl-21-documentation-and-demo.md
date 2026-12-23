@@ -26,6 +26,6 @@ The API returns `202 Accepted` for report creation, a worker changes the job to 
 
 ## Demo status
 
-The public portfolio has a live, safe, client-side capstone-flow demo: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
+The portfolio page has a safe, client-side capstone-flow demo. Source: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/ai-fluency/FL-07-blank-live
 
 I have not attached a 3–5 minute narrated screen recording because a real recording was not made in this pass. I am submitting the README and live demo honestly; the video remains a revise item rather than using a fake or unrecorded link.
