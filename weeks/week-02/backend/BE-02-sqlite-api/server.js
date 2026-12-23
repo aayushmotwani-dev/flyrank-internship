@@ -14,12 +14,21 @@ if (db.prepare("SELECT COUNT(*) AS count FROM tasks").get().count === 0) {
 
 app.use(express.json());
 
+const taskId = { name: "id", in: "path", required: true, schema: { type: "integer" } };
+const jsonBody = (properties, required) => ({ required: true, content: { "application/json": { schema: { type: "object", properties, required } } } });
+const createBody = jsonBody({ title: { type: "string", example: "Buy milk" } }, ["title"]);
+const updateBody = jsonBody({ title: { type: "string", example: "Buy oat milk" }, done: { type: "boolean", example: true } });
+const filters = [
+  { name: "search", in: "query", schema: { type: "string" } },
+  { name: "done", in: "query", schema: { type: "boolean" } },
+];
+
 const openapi = {
   openapi: "3.0.3",
   info: { title: "Task API", version: "2.0.0" },
   paths: {
-    "/tasks": { get: { responses: { 200: { description: "Task list" } } }, post: { responses: { 201: { description: "Created" }, 400: { description: "Invalid title" } } } },
-    "/tasks/{id}": { get: { responses: { 200: { description: "Task" }, 404: { description: "Not found" } } }, put: { responses: { 200: { description: "Updated" }, 400: { description: "Invalid body" }, 404: { description: "Not found" } } }, delete: { responses: { 204: { description: "Deleted" }, 404: { description: "Not found" } } } },
+    "/tasks": { get: { parameters: filters, responses: { 200: { description: "Task list" } } }, post: { requestBody: createBody, responses: { 201: { description: "Created" }, 400: { description: "Invalid title" } } } },
+    "/tasks/{id}": { parameters: [taskId], get: { responses: { 200: { description: "Task" }, 404: { description: "Not found" } } }, put: { requestBody: updateBody, responses: { 200: { description: "Updated" }, 400: { description: "Invalid body" }, 404: { description: "Not found" } } }, delete: { responses: { 204: { description: "Deleted" }, 404: { description: "Not found" } } } },
   },
 };
 
@@ -30,9 +39,9 @@ const notFound = (res, id) => res.status(404).json({ error: "Task " + id + " not
 app.get("/", (_req, res) => res.json({ name: "Task API", version: "2.0", endpoints: ["/tasks"] }));
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.get("/tasks", (req, res) => {
-  const search = typeof req.query.search === "string" ? "%" + req.query.search + "%" : null;
+  const search = typeof req.query.search === "string" ? "%" + req.query.search.replace(/[\\%_]/g, "\\$&") + "%" : null;
   const done = req.query.done === "true" ? 1 : req.query.done === "false" ? 0 : null;
-  const rows = db.prepare("SELECT id, title, done FROM tasks WHERE (? IS NULL OR title LIKE ?) AND (? IS NULL OR done = ?) ORDER BY id").all(search, search, done, done);
+  const rows = db.prepare("SELECT id, title, done FROM tasks WHERE (? IS NULL OR title LIKE ? ESCAPE '\\') AND (? IS NULL OR done = ?) ORDER BY id").all(search, search, done, done);
   res.json(rows.map(task));
 });
 app.get("/tasks/:id", (req, res) => {
@@ -62,5 +71,10 @@ app.delete("/tasks/:id", (req, res) => {
   return res.status(204).send();
 });
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
+app.use((error, _req, res, _next) => {
+  const status = error.status ?? 500;
+  if (status >= 500) console.error(error);
+  res.status(status).json({ error: status < 500 ? error.message : "internal server error" });
+});
 
 export { app, db };

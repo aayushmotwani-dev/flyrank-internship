@@ -42,6 +42,9 @@ test("auth flow validates inputs and protects routes", async () => {
   assert.equal((await fetch(base + "/protected/dashboard", { headers: { authorization: "Bearer valid-token" } })).status, 200);
   assert.equal((await fetch(base + "/auth/logout", { method: "POST", headers: { authorization: "Bearer valid-token" } })).status, 204);
   assert.equal((await fetch(base + "/docs")).status, 200);
+  const badJson = await json("/auth/login", { method: "POST", body: "{bad" });
+  assert.equal(badJson.status, 400);
+  assert.match(badJson.headers.get("content-type"), /json/);
 });
 
 test.after(() => server.close());

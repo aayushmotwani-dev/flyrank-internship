@@ -14,6 +14,9 @@ p { color: #61766b; margin: 0; }
 .toolbar { margin: 27px 0 14px; background: white; border: 1px solid #dce8df; padding: 14px; border-radius: 14px; }
 label { display: grid; gap: 7px; color: #61766b; font-size: 13px; }
 input, textarea { border: 1px solid #c8d8ce; border-radius: 8px; padding: 10px; background: #fcfffc; color: #17332a; resize: vertical; }
+.toolbar label { flex: 1; }
+.react-flow__handle.handle-yes { background: #1f7450; }
+.react-flow__handle.handle-no { background: #ad6c1d; }
 .primary { background: #1f7450; color: white; border-color: #1f7450; font-weight: 800; }
 .status { font-size: 13px; color: #61766b; min-width: 150px; text-align: right; }
 .workspace { display: grid; grid-template-columns: 1fr 310px; min-height: 650px; gap: 14px; }
@@ -25,6 +28,6 @@ aside { padding: 18px; display: flex; flex-direction: column; gap: 18px; }
 .log { display: flex; justify-content: space-between; border-bottom: 1px solid #eef4ef; padding: 10px 0; font-size: 13px; }
 .yes, .no { border-radius: 20px; padding: 2px 7px; font-size: 11px; }
 .yes { background: #dff4e8; color: #1f7450; }
-.no { background: #ff0dff; color: #ad6c1d; }
+.no { background: #fff0df; color: #ad6c1d; }
 .muted { font-size: 13px; margin-top: 10px; }
 @media (max-width: 850px) { .shell { padding: 18px; } header, .toolbar { align-items: stretch; flex-direction: column; } .status { text-align: left; } .workspace { grid-template-columns: 1fr; } .canvas { min-height: 530px; } }

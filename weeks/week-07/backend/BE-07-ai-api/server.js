@@ -29,5 +29,10 @@ export function createApp({ provider, enabled = process.env.AI_ENABLED !== "fals
       return response.status(error.name === "TimeoutError" ? 504 : 502).json({ error: "AI response could not be validated" });
     }
   });
+  app.use((error, _request, response, _next) => {
+    const status = error.status ?? 500;
+    if (status >= 500) console.error(error);
+    response.status(status).json({ error: status < 500 ? error.message : "internal server error" });
+  });
   return app;
 }

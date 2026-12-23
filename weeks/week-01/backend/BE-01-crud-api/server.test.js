@@ -24,6 +24,9 @@ test("CRUD endpoints return the required status codes", async () => {
     assert.equal((await fetch(base + "/tasks/" + created.id, { method: "DELETE" })).status, 204);
     assert.equal((await fetch(base + "/tasks/999")).status, 404);
     assert.equal((await fetch(base + "/tasks", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).status, 400);
+    const badJson = await fetch(base + "/tasks", { method: "POST", headers: { "content-type": "application/json" }, body: "{bad" });
+    assert.equal(badJson.status, 400);
+    assert.match(badJson.headers.get("content-type"), /json/);
   } finally {
     server.close();
   }

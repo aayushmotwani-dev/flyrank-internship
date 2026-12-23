@@ -26,3 +26,10 @@ test("rejects a loop before it can run forever", async () => {
   const loop = { ...graph, edges: [{ source: "start", target: "start", sourceHandle: "YES" }] };
   await assert.rejects(() => executeGraph(loop, "x", async () => "YES"), /loop/);
 });
+
+test("does not follow a YES edge after a NO decision", async () => {
+  const single = { ...graph, edges: [{ source: "start", target: "yes", sourceHandle: "YES" }] };
+  assert.deepEqual((await executeGraph(single, "x", async () => "NO")).executionOrder, ["start"]);
+  const plain = { ...graph, edges: [{ source: "start", target: "no" }] };
+  assert.deepEqual((await executeGraph(plain, "x", async () => "NO")).executionOrder, ["start", "no"]);
+});

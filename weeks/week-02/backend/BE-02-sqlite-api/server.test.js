@@ -20,6 +20,12 @@ test("CRUD persists in SQLite", async () => {
     assert.equal((await fetch(base + "/tasks/999")).status, 404);
     assert.equal((await fetch(base + "/tasks", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).status, 400);
     assert.equal(db.prepare("SELECT COUNT(*) AS count FROM tasks WHERE title = ?").get("Persist me").count, 1);
+    const badJson = await fetch(base + "/tasks", { method: "POST", headers: { "content-type": "application/json" }, body: "{bad" });
+    assert.equal(badJson.status, 400);
+    assert.match(badJson.headers.get("content-type"), /json/);
+    assert.equal((await fetch(base + "/tasks/abc")).status, 404);
+    assert.deepEqual(await (await fetch(base + "/tasks?search=" + encodeURIComponent("%"))).json(), []);
+    assert.equal((await (await fetch(base + "/tasks?search=persist%20me")).json()).length, 1);
   } finally {
     server.close();
     db.close();

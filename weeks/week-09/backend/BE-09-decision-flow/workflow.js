@@ -24,8 +24,8 @@ export async function executeGraph(graph, input, decide) {
     logs.push({ nodeId: current.id, label: current.data?.label || current.id, decision });
 
     const candidates = edges.filter((edge) => edge.source === current.id);
-    const nextEdge = candidates.find((edge) => String(edge.sourceHandle || edge.data?.condition || "").toUpperCase() === decision)
-      || (candidates.length === 1 ? candidates[0] : null);
+    const condition = (edge) => String(edge.sourceHandle || edge.data?.condition || "").toUpperCase();
+    const nextEdge = candidates.find((edge) => condition(edge) === decision) || candidates.find((edge) => !condition(edge));
     if (!nextEdge) return { decision, executionOrder, logs, finished: true };
     current = byId.get(nextEdge.target);
   }

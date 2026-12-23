@@ -9,7 +9,7 @@ export async function decidePrompt(prompt) {
 
   const response = await Promise.race([
     client.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-5-mini",
+      model: process.env.OPENAI_MODEL || "gpt-6.1-terra",
       instructions: "Return exactly one token: YES or NO. Do not add punctuation or explanation.",
       input: prompt
     }),

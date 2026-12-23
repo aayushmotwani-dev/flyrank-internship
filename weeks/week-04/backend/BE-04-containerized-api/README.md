@@ -5,7 +5,7 @@ BE-04 keeps the CRUD routes from BE-02 and moves storage behind a PostgreSQL rep
 ## Run
 
 ~~~bash
-copy .env.example .env
+cp .env.example .env
 docker compose up --build
 ~~~
 

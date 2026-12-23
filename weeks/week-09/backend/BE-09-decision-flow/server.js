@@ -1,3 +1,5 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import { serve } from "inngest/express";
 import { inngest, functions } from "./inngest.js";
@@ -19,8 +21,16 @@ app.post("/api/workflow/run", async (req, res) => {
   }
 });
 app.post("/api/workflow/event", async (req, res) => {
+  if (!req.body?.graph) return res.status(400).json({ error: "graph is required" });
   await inngest.send({ name: "decision-flow/run", data: req.body });
   res.status(202).json({ accepted: true });
+});
+
+app.use(express.static(path.join(path.dirname(fileURLToPath(import.meta.url)), "dist")));
+app.use((error, _req, res, _next) => {
+  const status = error.status ?? 500;
+  if (status >= 500) console.error(error);
+  res.status(status).json({ error: status < 500 ? error.message : "internal server error" });
 });
 
 app.listen(port, () => console.log(`Decision Flow API listening on http://localhost:${port}`));

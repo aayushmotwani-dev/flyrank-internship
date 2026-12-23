@@ -4,7 +4,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { createApp } from "./server.js";
+import { createApp, makePdf } from "./capstone-10x-server.js";
 
 const request = (server, method, route, body, token) => new Promise((resolve, reject) => {
   const data = body ? JSON.stringify(body) : null;
@@ -27,6 +27,8 @@ test("auth, database, cache, background report, and PDF download work together",
     const registered = await request(server, "POST", "/api/auth/register", { email: "aayush@example.com", password: "correct-horse" });
     assert.equal(registered.status, 201);
     const { token } = JSON.parse(registered.body);
+    assert.equal((await request(server, "POST", "/api/auth/register", { email: "aayush@example.com", password: "correct-horse" })).status, 409);
+    assert.equal((await request(server, "GET", "/api/projects", null, token + "x")).status, 401);
     assert.equal((await request(server, "GET", "/api/projects", null, token)).status, 200);
     const project = await request(server, "POST", "/api/projects", { name: "Evidence hub", description: "A small place to track backend proof." }, token);
     assert.equal(project.status, 201);
@@ -51,4 +53,9 @@ test("auth, database, cache, background report, and PDF download work together",
     db.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("PDF offsets stay correct with umlauts", () => {
+  const pdf = makePdf(["Prüfbericht", "Größe"]).toString("latin1");
+  assert.equal(pdf.slice(Number(pdf.match(/startxref\n(\d+)/)[1])).startsWith("xref"), true);
 });

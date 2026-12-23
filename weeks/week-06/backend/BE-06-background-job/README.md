@@ -4,9 +4,11 @@ A SQLite-backed worker pattern for slow work: the API accepts a text-analysis jo
 
 ## Run
 
+```bash
 npm install
 npm test
 npm start
+```
 
 ## API
 
@@ -14,4 +16,4 @@ npm start
 - GET /jobs/:id reports queued, running, retrying, completed, or failed.
 - GET /alerts lists terminal failures that need attention.
 
-The worker retries failures up to MAX_ATTEMPTS. Reusing an idempotency key returns the existing job instead of doing the work twice.
+The worker retries failures up to MAX_ATTEMPTS. Reusing an idempotency key returns the existing job instead of doing the work twice. Jobs that were still open when the server stopped are run again on the next start.

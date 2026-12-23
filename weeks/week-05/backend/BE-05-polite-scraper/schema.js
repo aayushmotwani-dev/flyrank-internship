@@ -1,8 +1,9 @@
 const ratings = new Map([["One", 1], ["Two", 2], ["Three", 3], ["Four", 4], ["Five", 5]]);
 
 export function parsePrice(value) {
-  const number = Number(String(value).replace(/[^0-9.-]/g, ""));
-  return Number.isFinite(number) ? number : null;
+  const digits = String(value).replace(/[^0-9.-]/g, "");
+  const number = Number(digits);
+  return digits && Number.isFinite(number) ? number : null;
 }
 
 export function parseRating(className = "") {

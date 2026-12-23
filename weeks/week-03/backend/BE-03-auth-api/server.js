@@ -3,6 +3,15 @@ import swaggerUi from "swagger-ui-express";
 import { authClient as configuredAuthClient, createAuthClient } from "./auth-client.js";
 import { requireUser } from "./auth-middleware.js";
 
+const credentialsBody = {
+  required: true,
+  content: {
+    "application/json": {
+      schema: { type: "object", properties: { email: { type: "string", format: "email" }, password: { type: "string", format: "password" } }, required: ["email", "password"] },
+    },
+  },
+};
+
 const openapi = {
   openapi: "3.0.3",
   info: { title: "FlyRank Auth API", version: "1.0.0" },
@@ -12,8 +21,8 @@ const openapi = {
     },
   },
   paths: {
-    "/auth/signup": { post: { responses: { 201: { description: "Created" }, 400: { description: "Invalid input" } } } },
-    "/auth/login": { post: { responses: { 200: { description: "Logged in" }, 400: { description: "Invalid input" }, 401: { description: "Invalid credentials" } } } },
+    "/auth/signup": { post: { requestBody: credentialsBody, responses: { 201: { description: "Created" }, 400: { description: "Invalid input" } } } },
+    "/auth/login": { post: { requestBody: credentialsBody, responses: { 200: { description: "Logged in" }, 400: { description: "Invalid input" }, 401: { description: "Invalid credentials" } } } },
     "/auth/logout": { post: { security: [{ bearerAuth: [] }], responses: { 204: { description: "Logged out" }, 401: { description: "Unauthorized" } } } },
     "/public/info": { get: { responses: { 200: { description: "Public information" } } } },
     "/protected/profile": { get: { security: [{ bearerAuth: [] }], responses: { 200: { description: "Authenticated profile" }, 401: { description: "Unauthorized" } } } },
@@ -81,6 +90,11 @@ export function createApp(authClient = configuredAuthClient ?? createAuthClient(
   });
 
   app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
+  app.use((error, _request, response, _next) => {
+    const status = error.status ?? 500;
+    if (status >= 500) console.error(error);
+    response.status(status).json({ error: status < 500 ? error.message : "internal server error" });
+  });
   return app;
 }
 

@@ -38,7 +38,7 @@
       button.addEventListener('click', () => {
         const isOpen = !output.hidden;
         output.hidden = isOpen;
-        if (!isOpen) output.textContent = 'POST /api/projects/1/reports\\n→ 202 Accepted { jobId: "job-42" }\\n\\nGET /api/jobs/job-42\\n→ completed { report: "evidence-summary.pdf" }';
+        if (!isOpen) output.textContent = 'POST /api/projects/1/reports\n→ 202 Accepted { jobId: "job-42" }\n\nGET /api/jobs/job-42\n→ completed { report: "evidence-summary.pdf" }';
         button.textContent = isOpen ? 'Show one capstone flow' : 'Hide capstone flow';
         button.setAttribute('aria-expanded', String(!isOpen));
       });

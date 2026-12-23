@@ -12,6 +12,10 @@ let tasks = [
   { id: 3, title: "Test the API", done: false },
 ];
 
+const jsonBody = (properties, required) => ({ required: true, content: { "application/json": { schema: { type: "object", properties, required } } } });
+const createBody = jsonBody({ title: { type: "string", example: "Buy milk" } }, ["title"]);
+const updateBody = jsonBody({ title: { type: "string", example: "Buy oat milk" }, done: { type: "boolean", example: true } });
+
 const openapi = {
   openapi: "3.0.3",
   info: { title: "Task API", version: "1.0.0" },
@@ -21,11 +25,11 @@ const openapi = {
     "/health": { get: { summary: "Health check", responses: { 200: { description: "Healthy" } } } },
     "/tasks": {
       get: { summary: "List tasks", responses: { 200: { description: "Task list" } } },
-      post: { summary: "Create a task", responses: { 201: { description: "Created" }, 400: { description: "Invalid title" } } },
+      post: { summary: "Create a task", requestBody: createBody, responses: { 201: { description: "Created" }, 400: { description: "Invalid title" } } },
     },
     "/tasks/{id}": {
       get: { summary: "Get one task", parameters: [{ "$ref": "#/components/parameters/TaskId" }], responses: { 200: { description: "Task" }, 404: { description: "Not found" } } },
-      put: { summary: "Update a task", parameters: [{ "$ref": "#/components/parameters/TaskId" }], responses: { 200: { description: "Updated" }, 400: { description: "Invalid body" }, 404: { description: "Not found" } } },
+      put: { summary: "Update a task", requestBody: updateBody, parameters: [{ "$ref": "#/components/parameters/TaskId" }], responses: { 200: { description: "Updated" }, 400: { description: "Invalid body" }, 404: { description: "Not found" } } },
       delete: { summary: "Delete a task", parameters: [{ "$ref": "#/components/parameters/TaskId" }], responses: { 204: { description: "Deleted" }, 404: { description: "Not found" } } },
     },
   },
@@ -83,5 +87,11 @@ app.delete("/tasks/:id", (req, res) => {
 });
 
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
+
+app.use((error, _req, res, _next) => {
+  const status = error.status ?? 500;
+  if (status >= 500) console.error(error);
+  res.status(status).json({ error: status < 500 ? error.message : "internal server error" });
+});
 
 export { app };

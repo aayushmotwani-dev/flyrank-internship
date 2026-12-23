@@ -23,7 +23,7 @@ This intentionally reuses the useful ideas from BE-02, BE-03, BE-06, and BE-08, 
 
 | Program concept | Where it appears |
 | --- | --- |
-| API endpoints | `server.js` HTTP routes |
+| API endpoints | `capstone-10x-server.js` HTTP routes |
 | Database | SQLite users, projects, and jobs tables |
 | Authentication | scrypt password hashes and signed bearer tokens |
 | Background job | `startReport` and job status transitions |
@@ -35,8 +35,8 @@ This intentionally reuses the useful ideas from BE-02, BE-03, BE-06, and BE-08, 
 Requirements: Node 22+ (tested with Node 24.19).
 
 ```bash
-npm test
-npm start
+node --test capstone-10x-server.test.js
+node capstone-10x-server.js
 ```
 
 Register a user, log in, create a project, then request `/api/projects/:id/reports` with the bearer token. The endpoint returns `202` and a job id. Poll `/api/jobs/:id` until it is `completed`, then GET the returned download URL.

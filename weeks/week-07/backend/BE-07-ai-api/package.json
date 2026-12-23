@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node start.js",
+    "start": "node --env-file-if-exists=.env start.js",
     "test": "node --test"
   },
   "dependencies": {

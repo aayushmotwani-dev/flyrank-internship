@@ -38,7 +38,7 @@ export function parseBooks(html, sourceUrl) {
       price: parsePrice(card.find(".price_color").text()),
       rating: parseRating(card.find(".star-rating").attr("class")),
       availability: card.find(".availability").text().replace(/\s+/g, " " ).trim(),
-      url: new URL(relativeUrl, sourceUrl).href,
+      url: relativeUrl ? new URL(relativeUrl, sourceUrl).href : "",
     };
     return validateBook(book);
   });
@@ -47,13 +47,17 @@ export function parseBooks(html, sourceUrl) {
 export function parseRobots(text, origin) {
   const lines = text.split(/\r?\n/).map((line) => line.split("#")[0].trim());
   let applies = false;
+  let inAgentLines = false;
   const rules = [];
   let crawlDelayMs = 1000;
   for (const line of lines) {
     const [rawName, ...rawValue] = line.split(":");
     const name = rawName?.trim().toLowerCase();
     const value = rawValue.join(":").trim();
-    if (name === "user-agent") applies = value === "*";
+    if (!name) continue;
+    // Several User-agent lines in a row share the rules below them.
+    if (name === "user-agent") applies = value === "*" || (inAgentLines && applies);
+    inAgentLines = name === "user-agent";
     if (applies && name === "disallow" && value) rules.push(value);
     if (applies && name === "crawl-delay" && Number.isFinite(Number(value))) crawlDelayMs = Math.max(1000, Number(value) * 1000);
   }

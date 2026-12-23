@@ -5,12 +5,21 @@ import { createTask, deleteTask, getTask, listTasks, updateTask } from "./reposi
 const app = express();
 app.use(express.json());
 
+const taskId = { name: "id", in: "path", required: true, schema: { type: "integer" } };
+const jsonBody = (properties, required) => ({ required: true, content: { "application/json": { schema: { type: "object", properties, required } } } });
+const createBody = jsonBody({ title: { type: "string", example: "Buy milk" } }, ["title"]);
+const updateBody = jsonBody({ title: { type: "string", example: "Buy oat milk" }, done: { type: "boolean", example: true } });
+const filters = [
+  { name: "search", in: "query", schema: { type: "string" } },
+  { name: "done", in: "query", schema: { type: "boolean" } },
+];
+
 const openapi = {
   openapi: "3.0.3",
   info: { title: "Containerized Task API", version: "3.0.0" },
   paths: {
-    "/tasks": { get: { responses: { 200: { description: "Task list" } } }, post: { responses: { 201: { description: "Created" }, 400: { description: "Invalid title" } } } },
-    "/tasks/{id}": { get: { responses: { 200: { description: "Task" }, 404: { description: "Not found" } } }, put: { responses: { 200: { description: "Updated" }, 400: { description: "Invalid body" }, 404: { description: "Not found" } } }, delete: { responses: { 204: { description: "Deleted" }, 404: { description: "Not found" } } } },
+    "/tasks": { get: { parameters: filters, responses: { 200: { description: "Task list" } } }, post: { requestBody: createBody, responses: { 201: { description: "Created" }, 400: { description: "Invalid title" } } } },
+    "/tasks/{id}": { parameters: [taskId], get: { responses: { 200: { description: "Task" }, 404: { description: "Not found" } } }, put: { requestBody: updateBody, responses: { 200: { description: "Updated" }, 400: { description: "Invalid body" }, 404: { description: "Not found" } } }, delete: { responses: { 204: { description: "Deleted" }, 404: { description: "Not found" } } } },
   },
 };
 
@@ -42,5 +51,10 @@ app.delete("/tasks/:id", async (req, res) => {
   return await deleteTask(req.params.id) ? res.status(204).send() : notFound(res, req.params.id);
 });
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
+app.use((error, _req, res, _next) => {
+  const status = error.status ?? 500;
+  if (status >= 500) console.error(error);
+  res.status(status).json({ error: status < 500 ? error.message : "internal server error" });
+});
 
 export { app };

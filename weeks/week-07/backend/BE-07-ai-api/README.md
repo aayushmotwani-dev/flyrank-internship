@@ -5,7 +5,7 @@ BE-07 adds one small AI workflow to an Express API: `POST /quiz` asks Gemini for
 ## Setup
 
 ~~~bash
-copy .env.example .env
+cp .env.example .env
 npm install
 npm start
 ~~~
@@ -40,7 +40,7 @@ Create a Gemini API key in Google AI Studio and put it in `.env`. Never commit `
 npm test
 ~~~
 
-The eight tests cover health, input validation, the kill switch, a valid response, one repair attempt, and fail-closed behavior. They use a provider double, so they do not require a paid or personal API key. A live smoke test needs the learner's own Gemini key in `.env`.
+The nine tests cover health, input validation, the kill switch, the Gemini request format, a valid response, one repair attempt, and fail-closed behavior. They use a provider double, so they do not require a paid or personal API key. A live smoke test needs the learner's own Gemini key in `.env`.
 
 ## Mistakes I checked before writing it
 

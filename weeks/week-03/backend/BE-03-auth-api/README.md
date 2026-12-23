@@ -5,7 +5,7 @@ BE-03 adds Supabase Auth to a small Express API. It includes sign-up, password l
 ## Setup
 
 ~~~bash
-copy .env.example .env
+cp .env.example .env
 npm install
 npm start
 ~~~

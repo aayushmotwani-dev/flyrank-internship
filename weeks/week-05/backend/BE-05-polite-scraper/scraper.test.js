@@ -29,3 +29,14 @@ test("recognizes a disallowed catalogue path", () => {
   const policy = parseRobots("User-agent: *\nDisallow: /catalogue/\n", "https://books.toscrape.com");
   assert.equal(policy.allowed, false);
 });
+
+test("rejects a card without a price or a link", () => {
+  const url = "https://books.toscrape.com/catalogue/page-1.html";
+  assert.match(parseBooks(card("No Price", ""), url)[0].error, /price/);
+  assert.match(parseBooks(card("No Link").replace(/href="[^"]*"/, ""), url)[0].error, /url/);
+});
+
+test("reads a robots group that names several agents", () => {
+  const robots = "User-agent: *\nUser-agent: OtherBot\nDisallow: /catalogue/\n\nUser-agent: Third\nDisallow: /other/\n";
+  assert.deepEqual(parseRobots(robots, "https://books.toscrape.com").rules, ["/catalogue/"]);
+});

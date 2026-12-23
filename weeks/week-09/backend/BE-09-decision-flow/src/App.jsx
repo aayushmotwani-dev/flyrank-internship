@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Background, Controls, MiniMap, ReactFlow, addEdge, useEdgesState, useNodesState } from "@xyflow/react";
+import { Background, Controls, Handle, MiniMap, Position, ReactFlow, addEdge, useEdgesState, useNodesState } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 const initialNodes = [
   { id: "start", position: { x: 80, y: 180 }, data: { label: "Check request", prompt: "Is this request urgent?" } },
@@ -10,6 +10,15 @@ const initialEdges = [
   { id: "start-yes", source: "start", target: "yes", sourceHandle: "YES", label: "YES", animated: true },
   { id: "start-no", source: "start", target: "no", sourceHandle: "NO", label: "NO" }
 ];
+function DecisionNode({ data }) {
+  return <>
+    <Handle type="target" position={Position.Left} />
+    {data.label}
+    <Handle type="source" id="YES" position={Position.Right} className="handle-yes" title="YES" style={{ top: "28%" }} />
+    <Handle type="source" id="NO" position={Position.Right} className="handle-no" title="NO" style={{ top: "72%" }} />
+  </>;
+}
+const nodeTypes = { default: DecisionNode };
 function loadGraph() {
   try { return JSON.parse(localStorage.getItem("decision-flow-graph")) || { nodes: initialNodes, edges: initialEdges }; }
   catch { return { nodes: initialNodes, edges: initialEdges }; }
@@ -52,7 +61,7 @@ export default function App() {
   return <main className="shell">
     <header><div><span className="eyebrow">FLYRANK / BE-09</span><h1>Decision Flow Studio</h1><p>Sketch a YES/NO workflow, then let each node make one focused decision.</p></div><div className="actions"><button onClick={() => localStorage.setItem("decision-flow-graph", JSON.stringify({ nodes, edges }))}>Save</button><button onClick={exportGraph}>Export JSON</button></div></header>
     <section className="toolbar"><label>Test input<input value={input} onChange={(event) => setInput(event.target.value)} /></label><button className="primary" onClick={runFlow}>Run workflow</button><span className="status">{status}</span></section>
-    <section className="workspace"><div className="canvas"><ReactFlow nodes={nodes} edges={edges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect} onNodeClick={(_, node) => setSelected(node.id)} fitView><Background color="#dfe8e2" gap={22} /><Controls /><MiniMap /></ReactFlow></div>
+    <section className="workspace"><div className="canvas"><ReactFlow nodeTypes={nodeTypes} nodes={nodes} edges={edges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect} onNodeClick={(_, node) => setSelected(node.id)} fitView fitViewOptions={{ padding: 0.3 }}><Background color="#dfe8e2" gap={22} /><Controls /><MiniMap style={{ width: 120, height: 84 }} /></ReactFlow></div>
       <aside><div className="panel-heading"><h2>Node editor</h2><button onClick={addNode}>+ Add</button></div>{selectedNode && <><label>Label<input value={selectedNode.data.label} onChange={(event) => updateSelected("label", event.target.value)} /></label><label>Prompt<textarea rows="4" value={selectedNode.data.prompt} onChange={(event) => updateSelected("prompt", event.target.value)} /></label></>}<div className="logs"><h2>Execution log</h2>{logs.length ? logs.map((log) => <div className="log" key={log.nodeId}><span>{log.label}</span><b className={log.decision === "YES" ? "yes" : "no"}>{log.decision}</b></div>) : <p className="muted">Run the flow to see each decision.</p>}</div></aside>
     </section>
   </main>;

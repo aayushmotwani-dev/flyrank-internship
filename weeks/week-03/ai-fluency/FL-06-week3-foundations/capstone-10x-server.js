@@ -34,12 +34,13 @@ const userFromToken = (req, db, secret) => {
   if (!value) return null;
   const [payload, signature] = value.split(".");
   const expected = crypto.createHmac("sha256", secret).update(payload ?? "").digest("base64url");
-  if (!signature || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
+  if (!signature || signature.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) return null;
   const data = JSON.parse(Buffer.from(payload, "base64url").toString());
   if (data.exp < Date.now()) return null;
   return db.prepare("SELECT id, email FROM users WHERE id = ?").get(data.userId) ?? null;
 };
-const pdfText = (value) => String(value).replaceAll("\\", "\\\\").replaceAll("(", "\\(").replaceAll(")", "\\)");
+// The PDF is written as Latin-1, one byte per character.
+const pdfText = (value) => String(value).replace(/[^\x20-\xff]/g, "?").replaceAll("\\", "\\\\").replaceAll("(", "\\(").replaceAll(")", "\\)");
 const makePdf = (lines) => {
   const content = ["BT", "/F1 18 Tf", "50 760 Td", `(${pdfText(lines[0])}) Tj`, "/F1 10 Tf"];
   for (const line of lines.slice(1)) content.push("0 -18 Td", `(${pdfText(line)}) Tj`);
@@ -48,17 +49,17 @@ const makePdf = (lines) => {
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
     "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    `<< /Length ${Buffer.byteLength(content.join("\n"))} >>\nstream\n${content.join("\n")}\nendstream`
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    `<< /Length ${content.join("\n").length} >>\nstream\n${content.join("\n")}\nendstream`
   ];
   let pdf = "%PDF-1.4\n";
   const offsets = [0];
-  for (let i = 0; i < objects.length; i++) { offsets.push(Buffer.byteLength(pdf)); pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`; }
-  const xref = Buffer.byteLength(pdf);
+  for (let i = 0; i < objects.length; i++) { offsets.push(pdf.length); pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`; }
+  const xref = pdf.length;
   pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
   for (let i = 1; i < offsets.length; i++) pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
   pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
-  return Buffer.from(pdf, "ascii");
+  return Buffer.from(pdf, "latin1");
 };
 
 export function createApp({ dbPath = path.join(root, "capstone.db"), reportsDir = path.join(root, "reports"), secret = "development-secret", simulateFailure = false } = {}) {
@@ -86,7 +87,7 @@ export function createApp({ dbPath = path.join(root, "capstone.db"), reportsDir 
         const project = db.prepare("SELECT name, description FROM projects WHERE id = ? AND user_id = ?").get(projectId, userId);
         if (!project) throw new Error("project not found");
         const fileName = `project-${projectId}-report-${jobId}.pdf`;
-        const pdf = makePdf(["FlyRank 10x Solution Report", `Project: ${project.name}`, `Created: ${now()}`, "", project.description]);
+        const pdf = makePdf(["FlyRank 10x Solution Report", `Project: ${project.name}`, `Created: ${now()}`, "", ...(project.description.match(/\S{90}|.{1,90}(?:\s|$)/g) ?? [])]);
         fs.writeFileSync(path.join(reportsDir, fileName), pdf);
         db.prepare("UPDATE jobs SET status = 'completed', file_name = ?, completed_at = ? WHERE id = ?").run(fileName, now(), jobId);
       } catch (error) {
@@ -101,7 +102,7 @@ export function createApp({ dbPath = path.join(root, "capstone.db"), reportsDir 
     try {
       if (req.method === "POST" && url.pathname === "/api/auth/register") {
         const body = await readBody(req);
-        if (typeof body.email !== "string" || typeof body.password !== "string" || body.password.length < 8) return json(res, 400, { error: "email and a password of at least 8 characters are required" });
+        if (typeof body.email !== "string" || !body.email.includes("@") || typeof body.password !== "string" || body.password.length < 8) return json(res, 400, { error: "email and a password of at least 8 characters are required" });
         const result = db.prepare("INSERT INTO users (email, password_hash, created_at) VALUES (?, ?, ?)").run(body.email.toLowerCase(), passwordHash(body.password), now());
         const userId = Number(result.lastInsertRowid);
         return json(res, 201, { user: { id: userId, email: body.email.toLowerCase() }, token: tokenFor(userId, secret) });
@@ -117,7 +118,7 @@ export function createApp({ dbPath = path.join(root, "capstone.db"), reportsDir 
       if (req.method === "GET" && url.pathname === "/api/projects") return json(res, 200, { projects: listProjects(user.id), cachedForMs: 5000 });
       if (req.method === "POST" && url.pathname === "/api/projects") {
         const body = await readBody(req);
-        if (!body.name || !body.description) return json(res, 400, { error: "name and description are required" });
+        if (typeof body.name !== "string" || !body.name.trim() || typeof body.description !== "string" || !body.description.trim()) return json(res, 400, { error: "name and description are required" });
         const result = db.prepare("INSERT INTO projects (user_id, name, description, created_at) VALUES (?, ?, ?, ?)").run(user.id, body.name, body.description, now());
         invalidate(user.id);
         return json(res, 201, { id: Number(result.lastInsertRowid), name: body.name, description: body.description });
@@ -146,7 +147,7 @@ export function createApp({ dbPath = path.join(root, "capstone.db"), reportsDir 
       }
       return json(res, 404, { error: "not found" });
     } catch (error) {
-      if (error.code === "SQLITE_CONSTRAINT_UNIQUE") return json(res, 409, { error: "email already registered" });
+      if (error.errcode === 2067) return json(res, 409, { error: "email already registered" });
       return json(res, 400, { error: error.message });
     }
   };
