@@ -4,12 +4,11 @@ A small backend report pipeline that aggregates sales data in SQLite, queues rep
 
 ## Run
 
-
-a npm install
-
+```bash
+npm install
 npm test
-
 npm start
+```
 
 The service listens on http://localhost:3000.
 

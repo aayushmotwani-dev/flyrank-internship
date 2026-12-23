@@ -4,15 +4,15 @@
 
 ### Backend proof
 
-- BE-01 CRUD API: https://github.com/aayushmotwani-dev/flyrank-be-01-crud-api
-- BE-02 SQLite API: https://github.com/aayushmotwani-dev/flyrank-be-02-sqlite-api
-- BE-03 Auth API: https://github.com/aayushmotwani-dev/flyrank-be-03-auth-api
-- BE-04 Containerized API: https://github.com/aayushmotwani-dev/flyrank-be-04-containerized-api
-- BE-05 Polite scraper: https://github.com/aayushmotwani-dev/flyrank-be-05-polite-scraper
+- BE-01 CRUD API: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-01/backend/BE-01-crud-api
+- BE-02 SQLite API: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-02/backend/BE-02-sqlite-api
+- BE-03 Auth API: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-03/backend/BE-03-auth-api
+- BE-04 Containerized API: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-04/backend/BE-04-containerized-api
+- BE-05 Polite scraper: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-05/backend/BE-05-polite-scraper
 - BE-06 Background job: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-06/backend/BE-06-background-job
-- BE-07 AI API: https://github.com/aayushmotwani-dev/flyrank-be-07-ai-api
-- BE-08 PDF reports: https://github.com/aayushmotwani-dev/flyrank-be-08-pdf-reports
-- BE-09 decision flow: https://github.com/aayushmotwani-dev/flyrank-be-09-decision-flow
+- BE-07 AI API: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-07/backend/BE-07-ai-api
+- BE-08 PDF reports: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-08/backend/BE-08-pdf-reports
+- BE-09 decision flow: https://github.com/aayushmotwani-dev/flyrank-internship/tree/main/weeks/week-09/backend/BE-09-decision-flow
 - Capstone: https://github.com/aayushmotwani-dev/flyrank-internship/blob/main/weeks/week-03/ai-fluency/FL-06-week3-foundations/capstone-10x-README.md
 
 ### AI Fluency evidence

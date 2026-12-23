@@ -92,7 +92,7 @@ Claude chat: private conversation, not publicly viewable
 
 Claude first refused to guess when only the prompt context was present. After I supplied the BE-06 brief, it extracted ten explicit rows and called out worker-crash and alert-failure questions. Its strongest point was keeping unknowns visible; the result was cautious and edge-case focused.
 
-ChatGPT chat: https://chatgpt.com/c/6ac3dc83-6918-83ed-b2fa-3349ee5135e2
+ChatGPT chat: private conversation, not publicly viewable
 
 ChatGPT produced a broad traceability table and proof matrix. After the brief was supplied, it separated observable behavior from mechanisms, including the distinction between safe duplicate behavior and the choice of an idempotency key. Its strongest point was reusable structure and explicit evidence coverage. Before the brief was supplied, it was too generic, confirming why the actual source text belongs in the final prompt.
 
