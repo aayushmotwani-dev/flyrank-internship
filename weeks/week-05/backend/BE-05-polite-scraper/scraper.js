@@ -1,4 +1,6 @@
-import * as cheerio from "cheerio";
+import { selectAll, selectOne } from "css-select";
+import { textContent } from "domutils";
+import { parseDocument } from "htmlparser2";
 import { parsePrice, parseRating, validateBook } from "./schema.js";
 
 export const DEFAULT_BASE_URL = "https://books.toscrape.com";
@@ -29,15 +31,15 @@ export async function fetchText(url, { fetchImpl = fetch, userAgent = DEFAULT_US
 }
 
 export function parseBooks(html, sourceUrl) {
-  const $ = cheerio.load(html);
-  return $("article.product_pod").toArray().map((element) => {
-    const card = $(element);
-    const relativeUrl = card.find("h3 a").attr("href") ?? "";
+  return selectAll("article.product_pod", parseDocument(html)).map((card) => {
+    const attribute = (selector, name) => selectOne(selector, card)?.attribs[name];
+    const text = (selector) => textContent(selectAll(selector, card));
+    const relativeUrl = attribute("h3 a", "href") ?? "";
     const book = {
-      title: card.find("h3 a").attr("title") ?? "",
-      price: parsePrice(card.find(".price_color").text()),
-      rating: parseRating(card.find(".star-rating").attr("class")),
-      availability: card.find(".availability").text().replace(/\s+/g, " " ).trim(),
+      title: attribute("h3 a", "title") ?? "",
+      price: parsePrice(text(".price_color")),
+      rating: parseRating(attribute(".star-rating", "class")),
+      availability: text(".availability").replace(/\s+/g, " " ).trim(),
       url: relativeUrl ? new URL(relativeUrl, sourceUrl).href : "",
     };
     return validateBook(book);
