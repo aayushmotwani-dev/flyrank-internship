@@ -10,6 +10,8 @@ This is the first hosted shell for my backend portfolio. It is intentionally sma
 
 ## What is live
 
+[Open the live page](https://aayushmotwani-dev.github.io/flyrank-internship/)
+
 The page says my name and states the one-line proof claim. It has no case-study layout yet; the content map, identity kit, and cases remain in the linked Week 3 repository and Claude Project so the next build step starts from real material.
 
 ## Checks

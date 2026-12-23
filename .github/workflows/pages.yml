@@ -1,0 +1,26 @@
+# Publishes the FL-07 page at https://aayushmotwani-dev.github.io/flyrank-internship/
+name: Publish FL-07 page
+on:
+  push:
+    branches: [main]
+    paths:
+      - weeks/week-07/ai-fluency/FL-07-blank-live/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: weeks/week-07/ai-fluency/FL-07-blank-live
+      - id: pages
+        uses: actions/deploy-pages@v5
