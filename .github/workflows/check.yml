@@ -1,0 +1,20 @@
+name: Check project
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check the service index and run the background job tests
+        run: |
+          services=(weeks/week-*/backend/BE-*/README.md)
+          test "${#services[@]}" -ge 9
+          cd weeks/week-06/backend/BE-06-background-job
+          npm install --ignore-scripts
+          npm test
