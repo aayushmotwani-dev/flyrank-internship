@@ -1,6 +1,6 @@
-# FlyRank Internship Portfolio
+# FlyRank internship — nine Node.js backend services
 
-Nine small backend services from my internship at FlyRank (July to October 2026), built with Node.js, Express, SQLite, PostgreSQL and Docker. Each one has its own README and tests.
+I built these services during my FlyRank internship from July to October 2026. Each includes its own tests and setup instructions. Start with the background worker to see how I handle retries and duplicate requests, then explore the Express APIs, SQLite and PostgreSQL projects.
 
 ## Start here
 
@@ -42,3 +42,7 @@ Dependencies and environment variables are separate for each service. Use the `.
 - [FL-07: Portfolio page](weeks/week-07/ai-fluency/FL-07-blank-live)
 
 </details>
+
+---
+
+[Aayush Motwani](https://github.com/aayushmotwani-dev) · [Engineering portfolio](https://aayushmotwani.vercel.app/)
