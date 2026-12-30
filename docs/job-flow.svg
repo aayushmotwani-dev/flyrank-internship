@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="402" viewBox="0 0 1000 402" role="img" aria-labelledby="title description">
+<title id="title">How the background worker handles a job</title>
+<desc id="description">BE-06   /   NODE.JS + SQLITE</desc>
+<rect width="1000" height="402" rx="16" fill="#12212d"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f3f7fa">
+<text x="40" y="46" font-weight="bold" font-size="18" letter-spacing="2" fill="#95c8ff">BE-06   /   NODE.JS + SQLITE</text>
+<text x="40" y="92" font-weight="bold" font-size="34">How the background worker handles a job</text>
+<g transform="translate(40 128)"><rect width="276" height="128" rx="12" fill="#1e3444"/><text x="20" y="32" font-size="17" font-weight="bold" fill="#95c8ff" letter-spacing="1">01   POST /jobs</text><text x="20" y="72" font-size="25" font-weight="bold">Queue work</text><text x="20" y="103" font-size="19" fill="#cad7df">Return HTTP 202</text></g>
+<g transform="translate(362 128)"><rect width="276" height="128" rx="12" fill="#1e3444"/><text x="20" y="32" font-size="17" font-weight="bold" fill="#95c8ff" letter-spacing="1">02   WORKER</text><text x="20" y="72" font-size="25" font-weight="bold">Analyse text</text><text x="20" y="103" font-size="19" fill="#cad7df">Save progress in SQLite</text></g>
+<g transform="translate(684 128)"><rect width="276" height="128" rx="12" fill="#1e3444"/><text x="20" y="32" font-size="17" font-weight="bold" fill="#95c8ff" letter-spacing="1">03   GET /jobs/:id</text><text x="20" y="72" font-size="25" font-weight="bold">Read status</text><text x="20" y="103" font-size="19" fill="#cad7df">Check the job result</text></g><path d="M325 192h28m-9-9 9 9-9 9 M647 192h28m-9-9 9 9-9 9" fill="none" stroke="#95c8ff" stroke-width="3" stroke-linecap="round"/><path d="M500 256v27h-460" stroke="#95c8ff" stroke-width="2" fill="none"/><text x="40" y="322" font-size="22" font-weight="bold" fill="#95c8ff">If the worker fails</text><text x="40" y="362" font-size="21">Retry up to the configured attempt limit, then record a failure and expose it at GET /alerts.</text>
+</g></svg>

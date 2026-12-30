@@ -2,6 +2,8 @@
 
 I built these services during my FlyRank internship from July to October 2026. Each includes its own tests and setup instructions. Start with the background worker to see how I handle retries and duplicate requests, then explore the Express APIs, SQLite and PostgreSQL projects.
 
+![BE-06 queues text analysis, returns HTTP 202 and exposes job status and alerts for failed work.](docs/job-flow.svg)
+
 ## Start here
 
 - **[BE-06: Background job](weeks/week-06/backend/BE-06-background-job)**. The API answers `202` straight away and a worker does the slow part. Failed jobs are retried up to three times and then raise an alert. A repeated idempotency key never does the work twice, and jobs left open by a restart run again.
